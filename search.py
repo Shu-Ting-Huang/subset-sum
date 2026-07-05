@@ -1,7 +1,6 @@
-N = 100
-def extend(path, bits, start, target):
+def extend(path, bits, start, target, N):
     if len(path) == target:
-        return path
+        return True
 
     for x in range(start + 1, N + 2 - target + len(path)):
         shifted = bits << x
@@ -12,19 +11,24 @@ def extend(path, bits, start, target):
 
         new_bits = bits | shifted
 
-        res = extend(path + [x], new_bits, x, target)
+        res = extend(path + [x], new_bits, x, target, N)
         if res:
             return res
 
-    return None
+    return False
 
 
-def solve(target):
-    return extend([], 1, 0, target)  # bit 0 = sum 0
+def solve(target, N):
+    return extend([], 1, 0, target, N)  # bit 0 = sum 0
 
 
 if __name__ == "__main__":
-    for k in [8, 9]:
-        print(f"\nSearching k={k}")
-        ans = solve(k)
-        print("Result:", ans)
+    for k in range(3,15):
+        i,j = k,2**k
+        while j - i >= 2:
+            c = (i + j) // 2
+            if solve(k, c):
+                j = c
+            else:
+                i = c
+        print(f"Found {j} works for k={k}")
