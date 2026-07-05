@@ -23,8 +23,9 @@ def solve(target, N):
 
 
 if __name__ == "__main__":
+    i = 3
     for k in range(3,15):
-        i,j = k,2**k
+        j = 2**k
         while j - i >= 2:
             c = (i + j) // 2
             if solve(k, c):
