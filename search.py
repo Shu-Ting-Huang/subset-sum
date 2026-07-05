@@ -1,8 +1,9 @@
+N = 100
 def extend(path, bits, start, target):
     if len(path) == target:
         return path
 
-    for x in range(start + 1, 102 - target + len(path)):
+    for x in range(start + 1, N + 2 - target + len(path)):
         shifted = bits << x
 
         # collision check (only within bounds)
