@@ -2,11 +2,7 @@ def extend(path, bits, start, target):
     if len(path) == target:
         return path
 
-    # pruning: not enough numbers left
-    if len(path) + (100 - start) < target:
-        return None
-
-    for x in range(start + 1, 101):
+    for x in range(start + 1, 102 - target + len(path)):
         shifted = bits << x
 
         # collision check (only within bounds)
