@@ -1,8 +1,12 @@
-def extend(path, bits, start, target, N):
+def extend(path, bits, target, N):
     if len(path) == target:
         return True
+    if len(path) == 0:
+        x0 = 1
+    else:
+        x0 = path[-1] + 1
 
-    for x in range(start + 1, N + 2 - target + len(path)):
+    for x in range(x0, N + 2 - target + len(path)):
         shifted = bits << x
 
         # collision check (only within bounds)
@@ -11,7 +15,7 @@ def extend(path, bits, start, target, N):
 
         new_bits = bits | shifted
 
-        res = extend(path + [x], new_bits, x, target, N)
+        res = extend(path + [x], new_bits, target, N)
         if res:
             return res
 
@@ -19,7 +23,7 @@ def extend(path, bits, start, target, N):
 
 
 def solve(target, N):
-    return extend([], 1, 0, target, N)  # bit 0 = sum 0
+    return extend([], 1, target, N)  # bit 0 = sum 0
 
 
 if __name__ == "__main__":
