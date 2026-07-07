@@ -4,7 +4,7 @@ def extend(path, bits, target, N):
     # position 5 4 3 2 1 0
     # bit      0 1 1 0 1 1
     if len(path) == target:
-        return path
+        print(path)
     
     if len(path) == 0:
         x0 = 1
@@ -35,5 +35,4 @@ if __name__ == "__main__":
     N = 100
     for k in [8, 9]:
         print(f"\nSearching k={k}")
-        ans = solve(k,N)
-        print("Result:", ans)
+        solve(k,N)
